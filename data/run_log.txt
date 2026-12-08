@@ -1,0 +1,14 @@
+2026-12-06 19:48 test_step4.py finished: 14 of 14 checks passed
+2026-12-07 19:26 test_step5.py finished: 4 of 6 questions passed
+2026-12-07 19:31 test_step5.py finished: 5 of 6 questions passed
+2026-12-07 21:49 test_step5.py finished: 5 of 6 questions passed
+2026-12-07 21:51 test_step5.py finished: 6 of 6 questions passed
+2026-12-07 22:40 test_step6.py finished: 31 of 32 trick tests passed
+2026-12-07 22:43 test_step6.py finished: 32 of 32 trick tests passed
+2026-12-07 22:47 test_step5.py finished: 6 of 6 questions passed
+2026-12-07 23:43 test_step7.py finished: Accuracy: 82% (14 of 17); Citations correct: 100% (14 of 14); Honest refusals: 100% (3 of 3); Confidently wrong: 2 (should be 0)
+2026-12-08 00:56 test_step7.py finished: Accuracy: 88% (15 of 17); Citations correct: 100% (15 of 15); Honest refusals: 100% (3 of 3); Confidently wrong: 0 (should be 0)
+2026-12-08 00:58 test_step4.py finished: 14 of 14 checks passed
+2026-12-08 01:01 test_step5.py finished: 6 of 6 questions passed
+2026-12-08 01:07 test_step6.py finished: 33 of 33 trick tests passed
+2026-12-08 01:11 test_step7.py finished: Accuracy: 88% (15 of 17); Citations correct: 100% (15 of 15); Honest refusals: 100% (3 of 3); Confidently wrong: 0 (should be 0)

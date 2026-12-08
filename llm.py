@@ -23,6 +23,10 @@ def settings():
                 if "=" in line and not line.lstrip().startswith("#"):
                     k, v = line.split("=", 1)
                     values[k.strip()] = v.strip().strip('"').strip("'")
+    # On a cloud host (e.g. Streamlit Community Cloud) secrets arrive as environment variables instead.
+    for key in ("GROQ_API_KEY", "GROQ_MODEL", "OLLAMA_MODEL"):
+        if os.environ.get(key) and not values.get(key):
+            values[key] = os.environ[key]
     return values
 
 

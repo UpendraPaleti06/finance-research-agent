@@ -1,4 +1,12 @@
 .venv/
 .env
-data/
 __pycache__/
+# data: keep only what the web page needs to answer questions (about 17 MB);
+# the downloaded filings, AI models (re-downloaded automatically) and test outputs stay local.
+data/*
+!data/chunks.jsonl
+!data/index/
+!data/run_log.txt
+!data/filings/
+data/filings/*
+!data/filings/manifest.json
