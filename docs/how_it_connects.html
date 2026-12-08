@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Finance Agent Connections</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a technical diagram a beginner can follow, read aloud by a screen reader
+   IDEA an architect's flow drawing: one route from the SEC website down to the apps that ask questions
+   PICTURE vertical flow of stations, splitting into two doors; our MCP server marked in safety yellow
+   COLOUR white, black ink, concrete planes, safety yellow on the MCP server only; night #1a1a19
+   TYPE Hanken Grotesk 500/700 throughout
+   LAYOUT title and short answer on top, diagram full width beneath, then the same flow as a numbered list */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#1a1a19);--ink:light-dark(#111111,#f2f2ee);--plane:light-dark(#d8d8d4,#2c2c2a);--soft:light-dark(#555552,#b4b4ae);--yel:#ffe600}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1000px;margin:0 auto}
+h1{font-size:clamp(32px,5vw,46px);line-height:1.05;letter-spacing:-.02em;margin:0 0 14px;font-weight:700;text-wrap:balance}
+h2{font-size:24px;line-height:1.2;margin:0 0 12px;font-weight:700}
+p{margin:0 0 14px;max-width:68ch}
+.answer{font-size:19px;max-width:62ch}
+.answer strong{background:var(--yel);color:#111;padding:0 4px}
+figure{margin:24px 0 0}
+.dia{overflow-x:auto}
+.dia svg{display:block;width:100%;max-width:820px;height:auto;margin:0 auto;color:var(--ink)}
+figcaption{font-size:15px;color:var(--soft);margin-top:10px;max-width:68ch}
+.plane{background:var(--plane)}
+ol{margin:0;padding-left:1.4em;max-width:70ch}
+ol li{margin-bottom:14px}
+ol li b{display:block}
+code{font-size:15px;overflow-wrap:anywhere}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,22em),1fr));gap:28px}
+.tag{font-size:14px;color:var(--soft)}
+</style>
+</head>
+<body>
+<header class="band">
+<div class="wrap">
+<h1>How the finance research agent connects</h1>
+<p class="answer">We are connected to one MCP server, and it is our own: <strong>finance-research</strong>, in the file mcp_server.py. Nothing else uses MCP. The only outside connection is the SEC website, where Step 1 downloaded the reports.</p>
+</div>
+</header>
+
+<main>
+<section class="band" aria-labelledby="pic">
+<div class="wrap">
+<h2 id="pic">The picture</h2>
+<figure class="dia">
+<svg viewBox="0 0 760 860" role="img" aria-label="Flow diagram. The SEC website feeds Step 1, which saves 18 reports. Step 2 cuts them into 4,904 cards. Step 3 builds the search. Step 4 wraps the search in 5 tools. The tools are offered through two doors: our MCP server called finance-research, used by AI apps on this Mac, and our FastAPI web API, used by websites with a secret key.">
+<defs>
+<marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="currentColor"/></marker>
+</defs>
+<g font-family="Hanken Grotesk, system-ui, sans-serif" fill="currentColor">
+<!-- 1 SEC -->
+<rect x="200" y="20" width="360" height="60" rx="6" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="6 5"/>
+<text x="380" y="46" text-anchor="middle" font-size="16" font-weight="700">SEC website (outside)</text>
+<text x="380" y="67" text-anchor="middle" font-size="13">official company reports, free</text>
+<line x1="380" y1="80" x2="380" y2="132" stroke="currentColor" stroke-width="2" marker-end="url(#ar)"/>
+<text x="392" y="111" font-size="13">Step 1: download_filings.py</text>
+<!-- 2 filings -->
+<rect x="200" y="134" width="360" height="60" rx="6" fill="var(--plane)"/>
+<text x="380" y="160" text-anchor="middle" font-size="16" font-weight="700">18 reports on your Mac</text>
+<text x="380" y="181" text-anchor="middle" font-size="13">data/filings</text>
+<line x1="380" y1="194" x2="380" y2="246" stroke="currentColor" stroke-width="2" marker-end="url(#ar)"/>
+<text x="392" y="225" font-size="13">Step 2: chunk_filings.py</text>
+<!-- 3 cards -->
+<rect x="200" y="248" width="360" height="60" rx="6" fill="var(--plane)"/>
+<text x="380" y="274" text-anchor="middle" font-size="16" font-weight="700">4,904 index cards</text>
+<text x="380" y="295" text-anchor="middle" font-size="13">data/chunks.jsonl</text>
+<line x1="380" y1="308" x2="380" y2="360" stroke="currentColor" stroke-width="2" marker-end="url(#ar)"/>
+<text x="392" y="339" font-size="13">Step 3: build_index.py, search.py</text>
+<!-- 4 search -->
+<rect x="200" y="362" width="360" height="74" rx="6" fill="var(--plane)"/>
+<text x="380" y="388" text-anchor="middle" font-size="16" font-weight="700">The search</text>
+<text x="380" y="409" text-anchor="middle" font-size="13">badge check, keywords, meaning,</text>
+<text x="380" y="426" text-anchor="middle" font-size="13">reranker, neighbour cards</text>
+<line x1="380" y1="436" x2="380" y2="488" stroke="currentColor" stroke-width="2" marker-end="url(#ar)"/>
+<text x="392" y="467" font-size="13">Step 4: tools.py</text>
+<!-- 5 tools -->
+<rect x="200" y="490" width="360" height="60" rx="6" fill="var(--plane)"/>
+<text x="380" y="516" text-anchor="middle" font-size="16" font-weight="700">5 tools</text>
+<text x="380" y="537" text-anchor="middle" font-size="13">search, tables, compare years, card, companies</text>
+<!-- split -->
+<path d="M330 550 L200 618" fill="none" stroke="currentColor" stroke-width="2" marker-end="url(#ar)"/>
+<path d="M430 550 L560 618" fill="none" stroke="currentColor" stroke-width="2" marker-end="url(#ar)"/>
+<text x="168" y="592" text-anchor="end" font-size="13">door 1</text>
+<text x="592" y="592" font-size="13">door 2</text>
+<!-- 6a MCP -->
+<rect x="40" y="620" width="320" height="84" rx="6" fill="#ffe600" stroke="#111" stroke-width="2"/>
+<text x="200" y="648" text-anchor="middle" font-size="16" font-weight="700" fill="#111">Our MCP server</text>
+<text x="200" y="669" text-anchor="middle" font-size="13" fill="#111">finance-research, mcp_server.py</text>
+<text x="200" y="688" text-anchor="middle" font-size="13" fill="#111">role fixed at start: FINANCE_ROLE</text>
+<!-- 6b API -->
+<rect x="400" y="620" width="320" height="84" rx="6" fill="var(--plane)"/>
+<text x="560" y="648" text-anchor="middle" font-size="16" font-weight="700">Our web API</text>
+<text x="560" y="669" text-anchor="middle" font-size="13">FastAPI, api.py</text>
+<text x="560" y="688" text-anchor="middle" font-size="13">role from secret key: X-API-Key</text>
+<!-- arrows to users -->
+<line x1="200" y1="760" x2="200" y2="706" stroke="currentColor" stroke-width="2" marker-end="url(#ar)"/>
+<text x="212" y="738" font-size="13">stdio, same Mac</text>
+<line x1="560" y1="760" x2="560" y2="706" stroke="currentColor" stroke-width="2" marker-end="url(#ar)"/>
+<text x="572" y="738" font-size="13">internet + key</text>
+<!-- 7a -->
+<rect x="40" y="762" width="320" height="84" rx="6" fill="none" stroke="currentColor" stroke-width="2"/>
+<text x="200" y="788" text-anchor="middle" font-size="15" font-weight="700">AI apps that ask</text>
+<text x="200" y="809" text-anchor="middle" font-size="13">today: test_step4.py</text>
+<text x="200" y="828" text-anchor="middle" font-size="13">next: our Step 5 agent</text>
+<!-- 7b -->
+<rect x="400" y="762" width="320" height="84" rx="6" fill="none" stroke="currentColor" stroke-width="2"/>
+<text x="560" y="788" text-anchor="middle" font-size="15" font-weight="700">Websites, programs</text>
+<text x="560" y="809" text-anchor="middle" font-size="13">today: test_step4.py</text>
+<text x="560" y="828" text-anchor="middle" font-size="13">later: Step 10 web page</text>
+</g>
+</svg>
+<figcaption>Read top to bottom. Arrows show where data goes. The yellow box is the one MCP server we use, which we built ourselves. Dashed box: outside your Mac.</figcaption>
+</figure>
+</div>
+</section>
+
+<section class="band plane" aria-labelledby="steps">
+<div class="wrap">
+<h2 id="steps">The same flow, step by step</h2>
+<ol>
+<li><b>SEC website, outside your Mac.</b> The US government site where companies publish their reports. Step 1, <code>download_filings.py</code>, downloaded 18 reports from it, using your name and email from <code>.env</code>.</li>
+<li><b>18 reports on your Mac.</b> Saved in the folder <code>data/filings</code>: Apple, Microsoft, NVIDIA, Amazon, Tesla and JPMorgan, 3 reports each.</li>
+<li><b>4,904 index cards.</b> Step 2, <code>chunk_filings.py</code>, cut the reports into small labelled cards: company, year, chapter, page, and public or restricted.</li>
+<li><b>The search.</b> Step 3, <code>build_index.py</code> and <code>search.py</code>. First the badge check removes cards the person may not see, then keyword search and meaning search, then a reranker picks the best, and each card brings its neighbours.</li>
+<li><b>5 tools.</b> Step 4, <code>tools.py</code>, wraps the search into tools: search filings, get tables, compare years, read one card, list companies.</li>
+<li><b>Door 1: our MCP server, called finance-research.</b> File <code>mcp_server.py</code>. This is the only MCP server in the project, and we built it. AI apps on the same Mac start it and talk to it privately, a way called stdio. The role, intern or analyst, is fixed when it starts and the AI cannot change it.</li>
+<li><b>Door 2: our web API.</b> File <code>api.py</code>, built with FastAPI. Websites and other programs call it over the internet, with a secret key that decides intern or analyst.</li>
+<li><b>Who uses the doors.</b> Today only the test, <code>test_step4.py</code>, which passed 14 of 14 checks. Next, in Step 5, our own AI agent will plug into door 1. Later, the Step 10 web page will use them.</li>
+</ol>
+</div>
+</section>
+
+<section class="band" aria-labelledby="mcp">
+<div class="wrap two">
+<div>
+<h2 id="mcp">What MCP is, in one line</h2>
+<p>MCP is a standard plug. Any AI app that speaks MCP can ask our server "what tools do you have?" and then use them, the way any lamp fits any wall socket.</p>
+</div>
+<div>
+<h2>Connected today, and later</h2>
+<p>Connected today: the SEC website, for downloads only, and our own MCP server and API, used by the test.</p>
+<p class="tag">Not connected: no outside MCP servers, no cloud AI yet. Step 5 adds the AI agent.</p>
+</div>
+</div>
+</section>
+</main>
+</body>
+</html>

@@ -1,0 +1,20 @@
+{
+  "test_step4.py": {
+    "passed": 14,
+    "total": 14
+  },
+  "test_step5.py": {
+    "passed": 6,
+    "total": 6
+  },
+  "test_step6.py": {
+    "passed": 33,
+    "total": 33
+  },
+  "test_step7.py": {
+    "accuracy": 88,
+    "citations": 100,
+    "refusals": 100,
+    "confidently_wrong": 0
+  }
+}

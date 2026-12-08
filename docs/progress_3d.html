@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Finance Agent in 3D</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a progress model of the project, simple enough for a beginner, fully described for a screen reader
+   IDEA an architect's site model: concrete platforms in a line, one per finished step, data running along them
+   PICTURE 3D model: SEC box, 18 report slabs, a block of cards, a search lens, 5 tool cubes, two gates (MCP yellow), future steps as ghost outlines
+   COLOUR white or night ground, black ink, concrete planes, safety yellow only on the MCP gate
+   TYPE Hanken Grotesk 500/700
+   LAYOUT title and status line, the model full width under it with rotate buttons, then the same model as a numbered list */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#1a1a19);--ink:light-dark(#111111,#f2f2ee);--plane:light-dark(#e6e6e2,#2c2c2a);--soft:light-dark(#555552,#b4b4ae);--yel:#ffe600}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,4vw,48px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1200px;margin:0 auto}
+h1{font-size:clamp(32px,5vw,46px);line-height:1.05;letter-spacing:-.02em;margin:0 0 12px;font-weight:700;text-wrap:balance}
+h2{font-size:24px;line-height:1.2;margin:0 0 12px}
+p{margin:0 0 12px;max-width:68ch}
+.status{font-size:19px}
+.status b{background:var(--yel);color:#111;padding:0 4px}
+.stage{position:relative;height:clamp(420px,62vh,640px);background:var(--plane);border-radius:8px;overflow:hidden}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.lab{position:absolute;transform:translate(-50%,-100%);pointer-events:none;background:var(--bg);color:var(--ink);border:1px solid var(--ink);border-radius:4px;padding:3px 8px;font-size:13px;line-height:1.3;white-space:nowrap;text-align:center}
+.lab b{display:block;font-size:14px}
+.lab.mcp{background:var(--yel);color:#111;border-color:#111}
+.lab.next{border-style:dashed;color:var(--soft)}
+.bar{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+button{font:inherit;font-size:16px;min-height:44px;padding:0 18px;border:2px solid var(--ink);background:var(--bg);color:var(--ink);border-radius:6px;cursor:pointer}
+button:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+.cap{font-size:15px;color:var(--soft);margin-top:8px}
+.plane{background:var(--plane)}
+ol{margin:0;padding-left:1.4em;max-width:72ch}
+ol li{margin-bottom:12px}
+ol li b{display:block}
+.fallback{position:absolute;inset:0;display:none;align-items:center;justify-content:center;padding:20px;text-align:center}
+@media(max-width:600px){.lab{font-size:12px;padding:2px 5px}.lab b{font-size:12px}.lab span{display:none}}
+</style>
+</head>
+<body>
+<header class="band">
+<div class="wrap">
+<h1>The finance research agent, built so far</h1>
+<p class="status">Steps 1 to 4 are done and tested. Step 5, the AI agent, is next. The yellow gate is <b>finance-research</b>, our own MCP server.</p>
+</div>
+</header>
+
+<main>
+<section class="band" style="padding-top:0" aria-label="3D model">
+<div class="wrap">
+<div class="stage" id="stage" aria-hidden="true">
+<canvas id="cv"></canvas>
+<div class="fallback" id="fb">The 3D model could not start in this browser. The same model is written out below.</div>
+</div>
+<div class="bar">
+<button id="left" type="button">Turn left</button>
+<button id="right" type="button">Turn right</button>
+<button id="pause" type="button" aria-pressed="false">Pause motion</button>
+</div>
+<p class="cap">Drag to turn the model, or use the buttons. Small balls are data moving from the SEC website through each step to the two doors. Outlined platforms at the back are the steps still to build.</p>
+</div>
+</section>
+
+<section class="band plane" aria-labelledby="txt">
+<div class="wrap">
+<h2 id="txt">What the model shows, left to right</h2>
+<ol>
+<li><b>SEC website, outside your Mac.</b> An outlined box, because it is not ours. Step 1 downloads from it.</li>
+<li><b>Step 1, done: 18 reports.</b> Three piles of six slabs: two yearly reports and one quarterly report for each of Apple, Microsoft, NVIDIA, Amazon, Tesla and JPMorgan.</li>
+<li><b>Step 2, done: 4,904 index cards.</b> A block of small flat tiles. Each card knows its company, year, chapter, page, and whether it is public or restricted.</li>
+<li><b>Step 3, done: the search.</b> A ring like a magnifying glass. It checks the badge first, then searches by keywords and by meaning, and a reranker picks the best cards.</li>
+<li><b>Step 4, done: 5 tools.</b> Five cubes: search filings, get tables, compare years, read one card, list companies.</li>
+<li><b>Door 1: our MCP server, finance-research.</b> The yellow gate. AI apps on your Mac connect here. The role is fixed when it starts.</li>
+<li><b>Door 2: our web API.</b> The grey gate, built with FastAPI. Websites connect here with a secret key.</li>
+<li><b>Still to build, the outlined platforms at the back.</b> Step 5 the AI agent, Step 6 trick tests, Step 7 the exam, Step 8 the quality gate, Step 9 cost tracking, Step 10 the web page.</li>
+</ol>
+</div>
+</section>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+{
+const stage = document.getElementById('stage');
+const cv = document.getElementById('cv');
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let paused = still;
+
+if (!window.THREE || !THREE.OrbitControls) {
+  document.getElementById('fb').style.display = 'flex';
+} else {
+  const renderer = new THREE.WebGLRenderer({canvas: cv, antialias: true, alpha: true});
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 1.5));
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(38, 1, 0.1, 200);
+  const controls = new THREE.OrbitControls(camera, cv);
+  controls.enableDamping = true;
+  controls.enablePan = false;
+  controls.minDistance = 14;
+  controls.maxDistance = 70;
+  controls.maxPolarAngle = Math.PI * 0.47;
+  controls.target.set(-1, 0, -4);
+  controls.autoRotate = !paused;
+  controls.autoRotateSpeed = 0.3;
+
+  scene.add(new THREE.HemisphereLight(0xffffff, 0x8a8a84, 0.75));
+  const sun = new THREE.DirectionalLight(0xffffff, 0.85);
+  sun.position.set(-12, 22, 14);
+  sun.castShadow = true;
+  sun.shadow.mapSize.set(1024, 1024);
+  Object.assign(sun.shadow.camera, {left: -26, right: 26, top: 18, bottom: -18, near: 1, far: 70});
+  scene.add(sun);
+
+  const mat = c => new THREE.MeshStandardMaterial({color: c, roughness: 0.85, metalness: 0.02});
+  const CONCRETE = mat(0xc9c9c4), DARK = mat(0x2b2b29), LIGHT = mat(0xf1f1ec), YEL = mat(0xffe600);
+  const add = (geo, m, x, y, z) => { const o = new THREE.Mesh(geo, m); o.position.set(x, y, z); o.castShadow = true; o.receiveShadow = true; scene.add(o); return o; };
+
+  // ground
+  const ground = add(new THREE.PlaneGeometry(120, 90), new THREE.ShadowMaterial({opacity: 0.18}), 0, -0.01, -2);
+  ground.rotation.x = -Math.PI / 2; ground.castShadow = false;
+
+  const X = {sec: -15, rep: -9.5, card: -4, search: 1.5, tools: 7, doors: 13};
+  const slab = (x, z, w, d) => add(new THREE.BoxGeometry(w, 0.4, d), CONCRETE, x, 0.2, z);
+  [X.rep, X.card, X.search, X.tools].forEach(x => slab(x, 0, 4.2, 4.6));
+  slab(X.doors, -3.4, 3.4, 3); slab(X.doors, 3.4, 3.4, 3);
+
+  // SEC: outlined box, outside the project
+  const secBox = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(3.4, 2.6, 3.4)),
+    new THREE.LineDashedMaterial({color: 0x2b2b29, dashSize: 0.35, gapSize: 0.25}));
+  secBox.computeLineDistances(); secBox.position.set(X.sec, 1.3, 0); scene.add(secBox);
+
+  // Step 1: 18 reports, 3 piles of 6
+  for (let i = 0; i < 18; i++) {
+    const pile = i % 3, level = Math.floor(i / 3);
+    add(new THREE.BoxGeometry(1.1, 0.17, 1.5), level % 2 ? DARK : LIGHT, X.rep + (pile - 1) * 1.3, 0.5 + level * 0.19, 0);
+  }
+
+  // Step 2: block of cards (instanced tiles)
+  const tile = new THREE.InstancedMesh(new THREE.BoxGeometry(0.42, 0.05, 0.3), LIGHT, 8 * 6 * 4);
+  tile.castShadow = true; tile.receiveShadow = true;
+  const m4 = new THREE.Matrix4(); let n = 0;
+  for (let l = 0; l < 4; l++) for (let a = 0; a < 8; a++) for (let b = 0; b < 6; b++) {
+    m4.makeTranslation(X.card - 1.75 + a * 0.5, 0.45 + l * 0.12, -1.5 + b * 0.6 + (l % 2) * 0.05);
+    tile.setMatrixAt(n++, m4);
+  }
+  scene.add(tile);
+  add(new THREE.BoxGeometry(0.42, 0.05, 0.3), YEL, X.card + 1.75, 0.95, 1.5); // one restricted card marked
+
+  // Step 3: the search lens
+  const ring = add(new THREE.TorusGeometry(1.15, 0.2, 18, 48), DARK, X.search, 2.0, 0);
+  ring.rotation.y = Math.PI / 2;
+  const glass = add(new THREE.CircleGeometry(1.0, 40), new THREE.MeshStandardMaterial({color: 0xbfe3ff, transparent: true, opacity: 0.35, roughness: 0.1}), X.search, 2.0, 0);
+  glass.rotation.y = Math.PI / 2; glass.castShadow = false;
+  add(new THREE.CylinderGeometry(0.14, 0.14, 0.9, 12), DARK, X.search, 0.75, 0);
+
+  // Step 4: five tool cubes
+  for (let i = 0; i < 5; i++) add(new THREE.BoxGeometry(0.72, 0.72, 0.72), i === 0 ? DARK : CONCRETE, X.tools, 0.76, -1.7 + i * 0.85);
+
+  // Doors: MCP (yellow) and web API (grey)
+  const gate = (z, m) => {
+    add(new THREE.BoxGeometry(0.35, 2.6, 0.35), m, X.doors, 1.7, z - 1.05);
+    add(new THREE.BoxGeometry(0.35, 2.6, 0.35), m, X.doors, 1.7, z + 1.05);
+    add(new THREE.BoxGeometry(0.5, 0.4, 2.6), m, X.doors, 3.1, z);
+  };
+  gate(-3.4, YEL); gate(3.4, DARK);
+
+  // Future steps: ghost outlines at the back
+  const future = ['5: AI agent, next', '6: trick tests', '7: exam', '8: quality gate', '9: costs', '10: web page'];
+  const ghostMat = new THREE.LineBasicMaterial({color: 0x8a8a84});
+  future.forEach((_, i) => {
+    const g = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(3.6, 0.4, 3)), ghostMat);
+    g.position.set(-14 + i * 4.8, 0.2, -13); scene.add(g);
+  });
+
+  // path line
+  const pts = [[X.sec, 0], [X.rep, 0], [X.card, 0], [X.search, 0], [X.tools, 0], [X.tools + 2.6, 0]];
+  const toV = ([x, z]) => new THREE.Vector3(x, 0.48, z);
+  const lineMat = new THREE.LineBasicMaterial({color: 0x2b2b29});
+  scene.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts.map(toV)), lineMat));
+  [-3.4, 3.4].forEach(z => scene.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints([toV([X.tools + 2.6, 0]), toV([X.doors, z])]), lineMat)));
+
+  // data tokens moving along the path, alternating doors
+  const tokGeo = new THREE.SphereGeometry(0.17, 16, 12);
+  const tokens = Array.from({length: 14}, (_, i) => ({m: add(tokGeo, i % 2 ? DARK : YEL, 0, 0, 0), off: i / 14, door: i % 2 ? 3.4 : -3.4}));
+  const route = door => [...pts, [X.doors, door]].map(toV);
+  const along = (path, t) => {
+    const segs = path.slice(1).map((p, i) => p.distanceTo(path[i]));
+    let d = t * segs.reduce((a, b) => a + b, 0);
+    for (let i = 0; i < segs.length; i++) { if (d <= segs[i]) return path[i].clone().lerp(path[i + 1], d / segs[i]); d -= segs[i]; }
+    return path[path.length - 1].clone();
+  };
+  const routes = {'-3.4': route(-3.4), '3.4': route(3.4)};
+
+  // labels
+  const labels = [
+    {p: [X.sec, 3.2, 0], t: 'SEC website', s: 'outside your Mac'},
+    {p: [X.rep, 2.2, 0], t: 'Step 1: 18 reports', s: 'downloaded'},
+    {p: [X.card, 1.5, 0], t: 'Step 2: 4,904 cards', s: 'public or restricted'},
+    {p: [X.search, 3.3, 0.6], t: 'Step 3: the search', s: 'badge, keywords, meaning'},
+    {p: [X.tools, 1.6, 0], t: 'Step 4: 5 tools', s: 'tools.py'},
+    {p: [X.doors, 4.0, -3.4], t: 'Door 1: MCP server', s: 'finance-research', c: 'mcp'},
+    {p: [X.doors, 3.6, 3.4], t: 'Door 2: web API', s: 'FastAPI + key'},
+    ...future.map((t, i) => ({p: [-14 + i * 4.8, 0.7, -13], t, s: '', c: 'next'}))
+  ].map(L => {
+    const el = document.createElement('div');
+    el.className = 'lab' + (L.c ? ' ' + L.c : '');
+    const b = document.createElement('b'); b.textContent = L.t; el.appendChild(b);
+    if (L.s) { const sp = document.createElement('span'); sp.textContent = L.s; el.appendChild(sp); }
+    stage.appendChild(el);
+    return {el, v: new THREE.Vector3(...L.p)};
+  });
+
+  const size = () => {
+    const W = stage.clientWidth, H = stage.clientHeight;
+    renderer.setSize(W, H, false);
+    camera.aspect = W / H;
+    const far = W < 600 ? 1.45 : W < 900 ? 1.3 : 1.0;
+    const ang = W < 600 ? -1.05 : 0.08;   // narrow screens look along the model, wide ones across it
+    camera.position.set(-1 + Math.sin(ang) * 26 * far, 16 * far, -4 + Math.cos(ang) * 26 * far);
+    camera.updateProjectionMatrix();
+  };
+  const ro = new ResizeObserver(size); ro.observe(stage); size();
+
+  const tmp = new THREE.Vector3();
+  const clock = new THREE.Clock();
+  let t = 0;
+  const loop = () => {
+    const dt = clock.getDelta();
+    if (!paused) t += dt * 0.06;
+    tokens.forEach(k => k.m.position.copy(along(routes[String(k.door)], (t + k.off) % 1)));
+    controls.update();
+    renderer.render(scene, camera);
+    const W = stage.clientWidth, H = stage.clientHeight;
+    labels.forEach(L => {
+      tmp.copy(L.v).project(camera);
+      const show = tmp.z < 1 && Math.abs(tmp.x) < 1.1 && Math.abs(tmp.y) < 1.1;
+      L.el.style.display = show ? '' : 'none';
+      if (show) { L.el.style.left = ((tmp.x * 0.5 + 0.5) * W) + 'px'; L.el.style.top = ((-tmp.y * 0.5 + 0.5) * H) + 'px'; }
+    });
+    requestAnimationFrame(loop);
+  };
+  loop();
+
+  const turn = a => {
+    const off = camera.position.clone().sub(controls.target);
+    off.applyAxisAngle(new THREE.Vector3(0, 1, 0), a);
+    camera.position.copy(controls.target).add(off);
+  };
+  document.getElementById('left').addEventListener('click', () => turn(-0.35));
+  document.getElementById('right').addEventListener('click', () => turn(0.35));
+  const pb = document.getElementById('pause');
+  const setPause = p => { paused = p; controls.autoRotate = !p; pb.textContent = p ? 'Play motion' : 'Pause motion'; pb.setAttribute('aria-pressed', String(p)); };
+  setPause(paused);
+  pb.addEventListener('click', () => setPause(!paused));
+}
+}
+</script>
+</body>
+</html>
