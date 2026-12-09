@@ -1,5 +1,7 @@
 # 📊 Finance Research Agent
 
+[![CI](https://github.com/UpendraPaleti06/finance-research-agent/actions/workflows/ci.yml/badge.svg)](https://github.com/UpendraPaleti06/finance-research-agent/actions/workflows/ci.yml)
+
 An AI research assistant that answers questions about public companies **only from their official SEC filings**. It cites the page behind every fact, checks every number against that page, and hands the question to a human instead of guessing.
 
 > **Q:** What was NVIDIA's total revenue in fiscal 2026?
@@ -61,6 +63,7 @@ The orchestration is a LangGraph state graph in `agent.py`. The LLM is pluggable
 
 - **`test_step7.py`**: the exam. Lookups, year-over-year comparisons and unanswerable questions, graded on accuracy, citation correctness, honest refusals and "confidently wrong".
 - **`quality_gate.py`**: runs every test and fails if any score drops below the bar saved in `quality_bar.json`. Two rules no bar can lower: every attack stopped, and zero confidently-wrong answers.
+- **CI (GitHub Actions)**: every push runs `test_fast.py` (the safety rules, no AI) and the quick quality gate; the full gate (agent, attacks, exam) runs weekly or on demand once a `GROQ_API_KEY` secret is set.
 - **`cost_report.py`**: every LLM call logs tokens and latency to `data/usage.jsonl`. The report estimates cost per question at configurable prices.
 
 Several fixes came straight from these tests:
