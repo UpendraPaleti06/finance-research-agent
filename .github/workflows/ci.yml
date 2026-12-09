@@ -1,0 +1,76 @@
+# CI for the Finance Research Agent.
+#
+# fast-checks  : every push and pull request. No AI needed, free, about 3-5 minutes.
+#                - test_fast.py      the safety rules (trick guard, answer check, tool rules)
+#                - quality gate      --quick: the tools + web API tests (Step 4), compared with quality_bar.json
+# full-gate    : the whole quality gate (agent answers, 33 attack tests, the 20-question exam).
+#                Needs an AI, so it runs only when the GROQ_API_KEY secret is set
+#                (GitHub: Settings → Secrets and variables → Actions → New repository secret).
+#                Runs on demand (Actions tab → CI → Run workflow) and every Monday.
+name: CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 12 * * 1"   # Mondays 12:00 UTC
+
+jobs:
+  fast-checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install
+        run: pip install -r requirements.txt
+
+      - name: Cache the search models (downloaded once, ~150 MB)
+        uses: actions/cache@v4
+        with:
+          path: data/models
+          key: search-models-v1
+
+      - name: Safety rules (no AI)
+        run: python test_fast.py
+
+      - name: Tools and web API (quality gate --quick)
+        run: python quality_gate.py --quick
+
+  full-gate:
+    needs: fast-checks
+    if: github.event_name == 'workflow_dispatch' || github.event_name == 'schedule'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install
+        run: pip install -r requirements.txt
+
+      - name: Cache the search models
+        uses: actions/cache@v4
+        with:
+          path: data/models
+          key: search-models-v1
+
+      - name: Full quality gate (agent, attacks, exam)
+        run: |
+          if [ -z "$GROQ_API_KEY" ]; then
+            echo "::notice::GROQ_API_KEY secret not set yet, so the full gate is skipped. Add it to enable."
+            exit 0
+          fi
+          python quality_gate.py
